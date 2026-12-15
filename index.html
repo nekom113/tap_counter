@@ -2,14 +2,18 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Сердечко — счётчик кликов</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23E53935' d='M12,21.35l-1.45,-1.44C5.4,15.36 2,12.28 2,8.5 2,5.42 4.42,3 7.5,3c1.74,0 3.41,0.81 4.5,2.09C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.42 22,8.5c0,3.78 -3.4,6.86 -8.55,11.54L12,21.35z'/%3E%3C/svg%3E">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAi0lEQVR42u1WMRKAIAyDfMN3OPj/wcF3+A5dPU+wjQUckrUlbUNbSEkQhMHINeO+zEfJNq1bZn2vABP8bvf4mhR4I2TxpAR6BS9xY3QTKgElAM/S6DKGrZIocYJZn1HBf9EDpirZ7WhREVFE7BlEE3p9EV2VVy1ESstcFaKaq+UCq07H1/+DHiNhOE5XZz2Y2wERPAAAAABJRU5ErkJggg==">
-<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADFElEQVR42u3dMVLrQBBFUWvKq2AhBOy/HLAQtjGkRJRUtuSe1+fEP/gzfd3ICmCbc84bhBiuAEGDoEHQIGgEDYIGQYOgQdAIGgQNggZBg6ARNAgaBA2CBkEjaBA0CBoEDYJG0CBoEDQIGgSNoEHQIGgQNAgaQYOgQdAgaHq7Jx7q5+tz17/7eHzfnD/Ltvof3tw7vL1WG3L388cE/epBrjbY7uePCfrsQVYfbPfzRwR99RArDtYdhARdYZDvHGr38x81xFz3/9T9/DEbuvqlnb2tup8/dkN3fLZfJWaPHKEDfeX/t/PZ4x45Vt9Mz/747X7+qA3tx6zHr5igU2J+5hzuwJfCmIH66RQUtGH6UMcEnRrzkXO5g5Cg0zfznvO5A8/QUC/oLs/N/53THdjQMQP1RTgoaMP0obahgwbqAx0UtGH6UF/h7rp9mG1oEDQIGuoF7RmSqxqwobGhQdAgaBA0ggZBg6BB0CBoBH2S1L82Rb0GbGhsaBA0CBqKBu2LoS+ENjQIGkF77CBk5jY0NrQtTdVZ29DY0LY0VWc8uh2Y7Nl65MAjhy1N1Zna0NjQtjRVZzlcBEkzHC6EpNkNF0PSzIYLImlW3nIQZfjkkzQjGxob2pa2nQUtajF75BC1WRyzzTnnKhfqz8MJOepLoW3tzqOCFrW7jgta1O44LmhRu9u4oEXtTuOCFrW7jAta1O7wr6XeQ+/hXXXvZTAMSMyCNih3JGgDczeeoT1XC9mGtq373sEwUGcXtME6s6AN2FkFbdDOKOjuA+/8faH1rzFIHHz3Nzot3kPvsfq7aq8mbeiYIMQs6JgwxCzomEDELOiYUMQs6JhgxCzomHDELOiYgMQs6JiQxCzomKDELOiYsMQs6JjAxCzomNDELOiYqMUs6JioxSzomKjFLOiYqMUsaBB0xS1tOwsaBF1xS9vOgo6JWsyCjolazIIGQVfc0razoGOiFrOgQdAVt7TtLGgQNIIGQUM1fj80NjQIGgQNgkbQIGgQNAgaBI2gQdAgaBA0CBpBg6BB0CBoEDSCBkHDO/0Ce/FlDb69FKwAAAAASUVORK5CYII=">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="theme-color" content="#E53935">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Сердечко">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="stylesheet" href="./styles.css">
 <script defer src="./data.js"></script>
 <script defer src="./app.js"></script>

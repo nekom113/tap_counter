@@ -389,6 +389,13 @@ function bindImport() {
   });
 }
 
+function registerShell() {
+  if (!("serviceWorker" in navigator)) return;
+  const local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+  if (location.protocol !== "https:" && !local) return;
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
+
 if (legacyPage && location.protocol !== "file:") {
   // На сайте оба пути используют одно хранилище. У локальных файлов оно может различаться.
   location.replace("./index.html");
@@ -404,6 +411,7 @@ if (legacyPage && location.protocol !== "file:") {
     $("clearBtn").addEventListener("click", clearHistory);
     bindHeart();
     bindImport();
+    registerShell();
     window.addEventListener("storage", event => {
       if (event.key === null || event.key === data.KEY) refreshIfChanged();
     });
