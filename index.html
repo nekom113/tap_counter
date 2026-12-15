@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Сердечко — счётчик кликов</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#E53935">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Сердечко">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./data.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<div class="tabs">
+  <button class="tab active" aria-pressed="true" data-page="counterPage">Счетчик</button>
+  <button class="tab" aria-pressed="false" data-page="statsPage">Статистика</button>
+</div>
+
+<div id="warning" role="alert" hidden></div>
+
+<section class="page active" id="counterPage">
+  <button class="heart-wrap" id="heart" aria-label="Добавить к счёту" aria-describedby="hint">
+    <svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#E53935" d="M12,21.35l-1.45,-1.44C5.4,15.36 2,12.28 2,8.5 2,5.42 4.42,3 7.5,3c1.74,0 3.41,0.81 4.5,2.09C13.09,3.81 14.76,3 16.5,3 19.58,3 22,5.42 22,8.5c0,3.78 -3.4,6.86 -8.55,11.54L12,21.35z"/>
+    </svg>
+    <span class="heart-count" id="heartCount" aria-live="polite">0</span>
+  </button>
+  <div class="total-line" id="totalLine"></div>
+  <div class="hint" id="hint">Короткое нажатие — +1.<br>Удержите сердечко 3 секунды — сброс текущего счёта.</div>
+</section>
+<div class="bottom-bar visible" id="bottomBar">
+  <button class="btn-primary" id="saveBtn">Сохранить</button>
+</div>
+
+<section class="page" id="statsPage">
+  <div class="backup-card">
+    <details>
+      <summary>Резервные копии</summary>
+      <p>TXT сохраняет историю. Текущий незаписанный счёт в копию не входит. Выберите «Сохранить в Файлы» или приложение в меню «Поделиться». Если меню недоступно, начнётся скачивание.</p>
+    </details>
+    <p id="reminder" hidden>Данные хранятся в браузере. Регулярно сохраняйте копию TXT.</p>
+  </div>
+  <div class="export-row">
+    <button class="btn btn-export" id="exportTxt">Поделиться историей (TXT)</button>
+  </div>
+  <div class="table-card">
+    <div class="empty" id="empty">История пуста.<br>Нажмите «Сохранить» на вкладке «Счетчик», чтобы появилась первая запись.</div>
+    <table id="history" hidden>
+      <thead><tr><th>Дата и время</th><th class="num">Кликов за период</th></tr></thead>
+      <tbody id="rows"></tbody>
+      <tfoot><tr><td>Всего</td><td class="num" id="sum"></td></tr></tfoot>
+    </table>
+    <button id="more" hidden>Показать ещё</button>
+  </div>
+  <div class="status" id="status" role="status"></div>
+  <div class="row-actions">
+    <button class="btn btn-danger" id="clearBtn">Очистить историю</button>
+    <button class="btn btn-secondary" id="openImport">Импортировать данные</button>
+  </div>
+</section>
+
+<div id="toast" role="status"></div>
+
+<dialog class="modal" id="importModal" aria-labelledby="modalTitle">
+  <h3 id="modalTitle">Импорт данных</h3>
+  <p>Выберите или перетащите файл JSON или TXT до 5 МиБ. Новые записи добавятся к истории.</p>
+  <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
+  <button class="drop-zone" id="dropZone">Нажмите или перетащите файл сюда</button>
+  <div class="file-name" id="fileName" role="status"></div>
+  <label class="restore" id="restoreRow" hidden><input type="checkbox" id="restoreCurrent"> <span id="restoreLabel"></span></label>
+  <div class="modal-actions">
+    <button class="btn btn-secondary" id="cancelImport">Отмена</button>
+    <button class="btn btn-primary" id="importBtn" disabled>Импортировать</button>
+  </div>
+</dialog>
+</body>
+</html>
