@@ -33,6 +33,18 @@ function warn(message) {
   $("warning").hidden = !message;
 }
 
+function syncExportButton() {
+  const button = $("exportTxt");
+  const empty = !readOnly && !state.records.length;
+  if (legacyPage) {
+    button.hidden = !source || empty;
+    if (readOnly) button.textContent = "Выгрузить исходные данные";
+    return;
+  }
+  button.disabled = !source || empty;
+  button.textContent = readOnly ? "Выгрузить исходные данные" : "Поделиться историей (TXT)";
+}
+
 // Снимок хранит только данные счётчика. Старые настройки Диска в него не попадают.
 function load() {
   cancelPress();
@@ -57,20 +69,17 @@ function load() {
       source = data.writeState(localStorage, next);
       data.removeLegacy(localStorage);
     } catch {
-      warn("Не удалось завершить перенос. Сохраните копию JSON и проверьте свободное место.");
+      warn("Не удалось завершить перенос. Сохраните копию TXT и проверьте свободное место.");
     }
   }
   state = next;
   if (legacyPage) {
-    $("exportJson").hidden = !source || (!readOnly && !state.current && !state.records.length);
-    if (readOnly) $("exportJson").textContent = "Выгрузить исходные данные";
+    syncExportButton();
     return;
   }
   heart.disabled = $("saveBtn").disabled = $("openImport").disabled = readOnly;
   $("clearBtn").disabled = !source;
-  $("exportJson").disabled = !source;
-  $("exportJson").textContent = readOnly ? "Выгрузить исходные данные" : "Поделиться копией (JSON)";
-  $("exportTxt").hidden = readOnly;
+  syncExportButton();
   updateCounter();
   if ($("statsPage").classList.contains("active")) renderTable();
 }
@@ -98,7 +107,7 @@ function commit(current, records = state.records) {
   try {
     source = data.writeState(localStorage, next);
   } catch {
-    warn("Сохранение не удалось. Данные не изменены. Проверьте свободное место и создайте копию JSON.");
+    warn("Сохранение не удалось. Данные не изменены. Проверьте свободное место и создайте копию TXT.");
     return false;
   }
   const changedHistory = state.records !== records;
@@ -109,6 +118,7 @@ function commit(current, records = state.records) {
     catch { warn("Счёт сохранён, но не удалось удалить старые данные."); }
   }
   updateCounter(changedHistory);
+  syncExportButton();
   if ($("statsPage").classList.contains("active")) renderTable();
   return true;
 }
@@ -265,10 +275,10 @@ function download(file) {
   setStatus("Запрошено скачивание файла " + file.name);
 }
 
-async function exportFile(format) {
+async function exportFile() {
   if (!source) return;
   setStatus("");
-  if (!readOnly && !state.records.length && !(format === "json" && state.current)) {
+  if (!readOnly && !state.records.length) {
     setStatus("Нет данных для экспорта", true);
     return;
   }
@@ -280,9 +290,6 @@ async function exportFile(format) {
     // Только выбранные ключи истории и счёта. Не интерпретируем повреждённые данные.
     const raw = source.raw ?? JSON.stringify({ records: source.records, current: source.current });
     file = new File([raw], "heart-counter-recovery-" + stamp + ".txt", { type: "text/plain" });
-  } else if (format === "json") {
-    const json = JSON.stringify({ ...state, exportedAt: now });
-    file = new File([json], "heart-counter-" + stamp + ".json", { type: "application/json" });
   } else {
     const lines = state.records.map(r => [r.ts, r.clicks, r.id].join(";"));
     file = new File(["HeartCounter v2\n", lines.join("\n"), "\n"],
@@ -387,7 +394,7 @@ if (legacyPage && location.protocol !== "file:") {
   location.replace("./index.html");
 } else {
   load();
-  $("exportJson").addEventListener("click", () => exportFile("json"));
+  $("exportTxt").addEventListener("click", exportFile);
   if (!legacyPage) {
     for (const tab of document.querySelectorAll(".tab")) {
       tab.addEventListener("click", () => showPage(tab));
@@ -395,7 +402,6 @@ if (legacyPage && location.protocol !== "file:") {
     $("saveBtn").addEventListener("click", saveRecord);
     $("more").addEventListener("click", appendRows);
     $("clearBtn").addEventListener("click", clearHistory);
-    $("exportTxt").addEventListener("click", () => exportFile("txt"));
     bindHeart();
     bindImport();
     window.addEventListener("storage", event => {
